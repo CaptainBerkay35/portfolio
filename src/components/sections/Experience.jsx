@@ -6,9 +6,9 @@ const EXPERIENCES = [
     id: "01",
     role: "Software Developer",
     company: "SaraglobalAI",
-    period: "Eylül 2025 - Günümüz",
+    period: "Eylül 2025 - Mart 2026",
     description: "Yapay zeka destekli kurumsal CRM platformunun uçtan uca mimarisini tasarladım. Veritabanı tasarımından kullanıcı arayüzüne kadar tam kapsamlı full-stack geliştirme süreçlerini yönettim.", 
-    tech: ["AI Implementation", "Full-Stack", "Database Design", "CRM"]
+    tech: ["AI Implementation", "Full-Stack", "Database Design",".NET","C#", "CRM","Worker Service"]
   },
   {
     id: "02",

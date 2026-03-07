@@ -46,8 +46,8 @@ const Hero = () => {
         <motion.div variants={itemVariants} className="mb-6 flex justify-center">
           <div className="py-1.5 px-4 rounded-full border border-gray-200 dark:border-brand-gray bg-white/50 dark:bg-brand-gray/30 backdrop-blur-md">
             <span className="text-gray-600 dark:text-gray-300 text-sm font-medium tracking-wide flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> {/* Online ışığı */}
-              SaraGlobal AI için çalışıyor.
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> {/* Online ışığı */}
+              Aktif Olarak İş Arıyor.
             </span>
           </div>
         </motion.div>
