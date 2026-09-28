@@ -80,7 +80,8 @@ const Hero = () => {
 
           {/* Outline Buton */}
           <a 
-            href="/BerkayKaptan_Resume.pdf" download
+            href="/BerkayKAPTAN_Resume_TR.pdf"
+            download="BerkayKAPTAN_Resume_TR.pdf"
             className="px-8 py-4 border border-gray-200 dark:border-brand-gray text-gray-700 dark:text-brand-white rounded-full font-medium text-lg flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-brand-gray/30 transition-all duration-300"
           >
             <FaDownload className="text-gray-400 dark:text-gray-500" />

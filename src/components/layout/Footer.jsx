@@ -1,9 +1,33 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaPaperPlane, FaDownload } from "react-icons/fa";
+import { FaChevronDown, FaDownload, FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [isResumeMenuOpen, setIsResumeMenuOpen] = useState(false);
+  const resumeMenuRef = useRef(null);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (!resumeMenuRef.current?.contains(event.target)) {
+        setIsResumeMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsResumeMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     // FOOTER KONTEYNERİ
@@ -33,13 +57,46 @@ const Footer = () => {
                 </MagneticButton>
             </a>
 
-            {/* 2. CV İNDİR BUTONU */}
-            <a href="/BerkayKaptan_Resume.pdf" download>
-                <MagneticButton variant="filled">
+            {/* 2. CV İNDİR MENÜSÜ */}
+            <div ref={resumeMenuRef} className="relative z-30">
+                <MagneticButton
+                    variant="filled"
+                    onClick={() => setIsResumeMenuOpen((isOpen) => !isOpen)}
+                    aria-expanded={isResumeMenuOpen}
+                    aria-controls="resume-download-menu"
+                    aria-haspopup="menu"
+                >
                     <FaDownload />
                     <span>CV'mi İndir</span>
+                    <FaChevronDown className={`text-sm transition-transform duration-300 ${isResumeMenuOpen ? "rotate-180" : ""}`} />
                 </MagneticButton>
-            </a>
+
+                {isResumeMenuOpen && (
+                    <motion.div
+                        id="resume-download-menu"
+                        role="menu"
+                        initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute left-1/2 top-full mt-3 w-56 -translate-x-1/2 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-zinc-900"
+                    >
+                        <ResumeDownloadLink
+                            href="/BerkayKAPTAN_Resume_TR.pdf"
+                            filename="BerkayKAPTAN_Resume_TR.pdf"
+                            language="Türkçe CV"
+                            code="TR"
+                            onClick={() => setIsResumeMenuOpen(false)}
+                        />
+                        <ResumeDownloadLink
+                            href="/BerkayKAPTAN_Resume_EN.pdf"
+                            filename="BerkayKAPTAN_Resume_EN.pdf"
+                            language="English CV"
+                            code="EN"
+                            onClick={() => setIsResumeMenuOpen(false)}
+                        />
+                    </motion.div>
+                )}
+            </div>
 
         </div>
       
@@ -72,7 +129,7 @@ const Footer = () => {
 
 // --- YARDIMCI BİLEŞENLER ---
 
-const MagneticButton = ({ children, onClick, variant = "outline" }) => {
+const MagneticButton = ({ children, onClick, variant = "outline", ...buttonProps }) => {
     // Artik ref ve position state'ine ihtiyacimiz yok, butonu sabitliyoruz.
 
     const baseStyles = "group relative flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-5 rounded-full text-lg font-medium overflow-hidden transition-all duration-300";
@@ -84,7 +141,9 @@ const MagneticButton = ({ children, onClick, variant = "outline" }) => {
 
     return (
         <motion.button
+            type="button"
             onClick={onClick}
+            {...buttonProps}
             // animate={{ x, y }} kısmını sildik, buton artık X veya Y ekseninde kaymayacak.
             whileTap={{ scale: 0.95 }} // Tıklayınca hafif bir basılma hissi (opsiyonel)
             className={`${baseStyles} ${variants[variant]}`}
@@ -101,6 +160,24 @@ const MagneticButton = ({ children, onClick, variant = "outline" }) => {
         </motion.button>
     );
 };
+
+const ResumeDownloadLink = ({ href, filename, language, code, onClick }) => (
+    <a
+        href={href}
+        download={filename}
+        role="menuitem"
+        onClick={onClick}
+        className="group flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10"
+    >
+        <span className="flex items-center gap-3">
+            <FaDownload className="text-zinc-400 transition-colors group-hover:text-zinc-700 dark:group-hover:text-white" />
+            {language}
+        </span>
+        <span className="rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-400 dark:border-white/10">
+            {code}
+        </span>
+    </a>
+);
 
 const SocialLink = ({ href, icon, label }) => {
     return (

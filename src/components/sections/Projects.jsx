@@ -5,6 +5,108 @@ import ProjectModal from "../ui/ProjectModal";
 
 // --- VERİLER ---
 const PROJECTS = [
+  {
+    id: 6,
+    title: "Celebim",
+    category: "Pazaryeri / Next.js & TypeScript",
+    gridClass: "col-span-1 md:col-span-2 md:row-span-1",
+    image: "/celebim.jpg",
+    cardImage: "/celebim-logo.svg",
+    cardBackground: "linear-gradient(135deg, #ffffff, #f5eee8)",
+    cardTone: "light",
+    description: `Celebim, hayvancılık sektöründeki alıcı ve satıcıların ilan yayınlama, gelişmiş filtreleme, doğrudan mesajlaşma ve güvenli iletişim ihtiyaçlarını tek bir dijital platformda birleştiren web ve mobil uyumlu bir pazaryeridir.
+
+Projede müşteri uygulaması, yönetim paneli, backend servisleri ve canlıya alma süreçlerinde full-stack geliştirme çalışmaları yürüttüm. Kullanıcı engelleme, sohbet ve mesaj şikâyeti, yönetici moderasyon kuyruğu, rol bazlı erişim ve denetlenebilir yönetici kararları geliştirdim. İlan üzerinden mesajlaşma akışındaki yaşam döngüsü ve satıcı doğrulama problemlerini giderdim.
+
+Öne Çıkan Özellikler:
+• Kullanıcı engelleme, mesaj şikâyeti ve yönetici moderasyon sistemi.
+• Paket, ilan ve kullanıcı yaşam döngüsü kontrolleri.
+• Kuyruk ve izin yönetimine sahip WhatsApp mesajlaşma entegrasyonu.
+• Rol bazlı yetkilendirme, audit kayıtları ve AI destekli içerik moderasyonu.
+• PWA ve Google Play Trusted Web Activity dağıtım altyapısı.
+
+WhatsApp Web tabanlı operasyonel mesajlaşma servisini kalıcı oturum, QR bağlantısı, çoklu kullanıcı seçimi, izin kontrolü ve gönderim kuyruğuyla entegre ettim. Uygulamayı PWA olarak kurulabilir hâle getirip Bubblewrap ve Trusted Web Activity ile Google Play dahili test sürecine hazırladım.`,
+    tech: ["Next.js", "React", "TypeScript", "Prisma", "MongoDB Atlas", "Auth.js", "Hono", "Pusher", "Cloudflare R2", "Docker", "WhatsApp Web.js", "PWA", "TWA"],
+    links: {
+      demo: "https://celebim.com/"
+    }
+  },
+  {
+    id: 7,
+    title: "Medusa Global",
+    category: "Kurumsal Web / Next.js & React",
+    gridClass: "col-span-1 md:col-span-1 md:row-span-1",
+    image: "/medusa-global.jpg",
+    cardImage: "/medusa-global-logo.png",
+    cardBackground: "linear-gradient(135deg, #09030f, #1d0830)",
+    description: `Medusa Global, dijital danışmanlık şirketinin hizmetlerini, projelerini, blog içeriklerini ve kurumsal kimliğini modern, hareketli ve mobil uyumlu bir deneyimle sunan kurumsal web platformudur.
+
+Projede içerik ve arayüz geliştirme çalışmalarına katkı sağladım. App Router tabanlı sayfa yapısında ortak Header ve Footer bileşenleri, ana sayfa bölümleri, hizmetler, kurumsal sayfalar, projeler ve dinamik blog detay sayfaları üzerinde çalıştım. Blog içeriklerini merkezi TypeScript veri yapısına ekledim ve listeleme sırasını en yeni içerikler üstte görünecek şekilde düzenledim.
+
+Öne Çıkan Özellikler:
+• Dinamik blog listeleme ve detay sayfaları.
+• Mobil uyumlu, tema destekli ve animasyonlu kurumsal arayüz.
+• Yeniden kullanılabilir UI bileşenleri ve merkezi içerik yapısı.
+• Yüklenebilir PWA ve bağımsız uygulama görünümü.
+• Statik QR kod ve kurumsal e-posta imza varlıkları.
+
+PWA manifesti, uygulama ikonları ve iOS web uygulaması metadata ayarlarını yapılandırdım. Projenin GitHub üzerinden sürümlenmesi ve Vercel üzerinde yayınlanması süreçlerine katkı sağladım.`,
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "GSAP", "Three.js", "Swiper", "PWA", "Vercel"],
+    links: {
+      demo: "https://medusaglobal.com.tr/"
+    }
+  },
+  {
+    id: 8,
+    title: "Odimax",
+    category: "Sağlık Teknolojileri / Next.js",
+    gridClass: "col-span-1 md:col-span-1 md:row-span-1",
+    image: "/odimax.jpg",
+    cardImage: "/odimax-logo.png",
+    cardBackground: "linear-gradient(135deg, #ffffff, #eaf5fb)",
+    cardTone: "light",
+    description: `Odimax; işitme merkezlerinin hasta, randevu, stok, ÜTS, tedarikçi, finans ve raporlama modüllerini tanıtan, demo talepleri ve sektörel içerikler üzerinden müşteri kazanımını destekleyen kurumsal web platformudur.
+
+Frontend geliştirici olarak mevcut Next.js tabanlı yapıda kullanıcı deneyimi, içerik sunumu ve dönüşüm odaklı bileşenler üzerinde çalıştım. Ana sayfadaki modül tanıtım alanını, dokuz modülü eşit önem seviyesinde sunan responsive ve ürün kimliğiyle uyumlu bir sistem paneline dönüştürdüm.
+
+Öne Çıkan Özellikler:
+• Dokuz ürün modülü için responsive tanıtım alanı.
+• Modül bazlı çoklu görsel ve açıklama veri yapısı.
+• Koşullu görsel slider, ön yükleme ve yumuşak geçişler.
+• Dinamik slug tabanlı modül ve blog detay sayfaları.
+• Markdown tabanlı sektörel blog içerikleri.
+
+Dinamik modül sayfalarında birden fazla ürün ekran görüntüsünü destekleyen veri yapısı, görsele özel açıklamalar ve sabit görüntü oranları geliştirdim. Sektörel blog içeriklerini mevcut veri modeli ve Markdown gösterimiyle bütünleştirerek içerik altyapısının sürdürülebilirliğini korudum.`,
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Lucide React", "React Markdown", "Nodemailer"],
+    links: {
+      demo: "https://www.odimax.com.tr/"
+    }
+  },
+  {
+    id: 9,
+    title: "Altın Kelime",
+    category: "Yarışma Platformu / Next.js & React",
+    gridClass: "col-span-1 md:col-span-1 md:row-span-1",
+    image: "/altin-kelime.jpg",
+    cardImage: "/altin-kelime-logo.png",
+    cardBackground: "linear-gradient(135deg, #050505, #19140a)",
+    description: `Altın Kelime, televizyon ekranından mobil deneyime uzanan; kelime bilgisi, hız ve stratejiyi bir araya getiren yeni nesil yarışma formatının dijital tanıtım platformudur.
+
+Web geliştirici olarak yarışmanın görsel dünyasını dijital ortama taşıyan, farklı ekran boyutlarına uyumlu ve animasyon odaklı arayüzün geliştirilmesine katkı sağladım. Platform; yarışma formatını, oyun kurallarını, yayın akışını ve yarışmacı başvuru sürecini tek bir deneyim içerisinde sunacak şekilde kurgulandı.
+
+Öne Çıkan Özellikler:
+• Etkileşimli ve animasyon destekli yarışma tanıtım deneyimi.
+• Yarışma formatını adım adım açıklayan oyun akışı.
+• Yarışmacı başvuru ve iletişim yönlendirmeleri.
+• Yayın programı, SSS ve tanıtım filmi bölümleri.
+• Masaüstü ve mobil cihazlara uyumlu responsive tasarım.
+
+Altın, siyah ve sahne ışığı odaklı görsel dil; hareketli hero alanı, oyun kartları ve içerik geçişleriyle desteklendi. Bileşen tabanlı yapı sayesinde tanıtım içerikleri ve yarışma bölümleri sürdürülebilir biçimde yönetilebilir hâle getirildi.`,
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "GSAP", "Three.js", "Swiper", "Vercel"],
+    links: {
+      demo: "https://altinkelime.com/"
+    }
+  },
  {
     id: 1,
     title: "TaskManager",
@@ -76,28 +178,6 @@ Bu proje, bir oyunun sadece eğlence değil, aynı zamanda zorluk ve başarı hi
       }
   },
   {
-    id: 4,
-    title: "Quicko",
-    category: "Mobil / Flutter & Firebase",
-    gridClass: "col-span-1 md:col-span-2 md:row-span-1", 
-    image: "linear-gradient(to right, #000000, #1e293b)", 
-    description: `Quicko, restoran ve kafeler için geliştirilmiş, QR kod tabanlı temassız sipariş ve ödeme sistemidir. Kullanıcıların fiziksel menülere dokunmadan dijital ortamda sipariş vermelerini sağlayan modern bir çözüm sunar.
-
-Flutter mimarisiyle geliştirilen uygulama, Firebase platformunun sunduğu gerçek zamanlı veritabanı ve kimlik doğrulama servislerini kullanarak senkronize bir sipariş akışı sağlar.
-
-Öne Çıkan Özellikler:
-• QR Kod Entegrasyonu: QR Kod ile temassız kolay ödeme imkanı.
-• Gerçek Zamanlı Sipariş Takibi: Firebase Realtime Database sayesinde mutfak ve müşteri arasında anlık veri senkronizasyonu.
-• Kullanıcı Deneyimi: Responsive tasarım prensipleriyle kurgulanmış, hızlı ve sezgisel mobil arayüz.
-• Güvenli Ödeme Akışı: Kullanıcı dostu sepet yönetimi ve güvenli ödeme simülasyonu süreçleri.
-
-Proje, geleneksel hizmet sektörünü dijitalleştirerek operasyonel verimliliği artırmayı hedefleyen bir mobil teknoloji çalışmasıdır.`,
-    tech: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "QR Integration"],
-    links: {
-      github: "https://github.com/CaptainBerkay35/Quicko"
-    }
-},
-  {
     id: 5,
     title: "Mehmet Bekir Website",
     category: "WordPress / Web Development",
@@ -146,13 +226,13 @@ const Projects = () => {
 
         {/* --- GRID (Responsive Tasarım) --- */}
         {/* Mobilde 1 sütun, Tablette 2 sütun, Masaüstünde 4 sütun */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[320px] md:auto-rows-[300px] border-t border-l border-gray-100 dark:border-gray-800">
-          
-          <ProjectCard project={PROJECTS[0]} onClick={() => setSelectedProject(PROJECTS[0])} />
-          <ProjectCard project={PROJECTS[1]} onClick={() => setSelectedProject(PROJECTS[1])} />
-          <ProjectCard project={PROJECTS[2]} onClick={() => setSelectedProject(PROJECTS[2])} />
+        <div className="grid grid-flow-dense grid-cols-1 sm:grid-cols-2 md:grid-cols-4 auto-rows-[320px] md:auto-rows-[300px] border-t border-l border-gray-100 dark:border-gray-800">
 
-          {/* --- FILLER CARD: LOCATION (Mobilde gizlenebilir veya yer değiştirilebilir) --- */}
+          {PROJECTS.slice(0, 4).map((project) => (
+            <ProjectCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
+          ))}
+
+          {/* --- FILLER CARD: LOCATION --- */}
           <div className="col-span-1 border-b border-r border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-zinc-900/30 relative group overflow-hidden flex flex-col justify-between p-8">
               <div className="absolute inset-0 opacity-10 pointer-events-none">
                  <FaGlobeEurope className="absolute -right-8 -bottom-8 text-[150px] text-gray-400 dark:text-white" />
@@ -173,8 +253,9 @@ const Projects = () => {
               </div>
           </div>
 
-          <ProjectCard project={PROJECTS[3]} onClick={() => setSelectedProject(PROJECTS[3])} />
-          <ProjectCard project={PROJECTS[4]} onClick={() => setSelectedProject(PROJECTS[4])} />
+          {PROJECTS.slice(4).map((project) => (
+            <ProjectCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
+          ))}
 
         </div>
         
@@ -187,13 +268,16 @@ const Projects = () => {
 
 // --- PROJE KARTI ---
 const ProjectCard = ({ project, onClick }) => {
-  // Resim veya gradyan kontrolü
-  const isImage = project.image.startsWith("/");
+  const cardImage = project.cardImage || project.image;
+  const hasDedicatedLogo = Boolean(project.cardImage);
+  const hasLightCard = project.cardTone === "light";
+  const isImage = cardImage.startsWith("/");
 
-  // Arka plan stilini belirleme
-  const backgroundStyle = isImage
-    ? `url(${project.image}) center/cover no-repeat`
-    : project.image;
+  const backgroundStyle = hasDedicatedLogo
+    ? project.cardBackground
+    : isImage
+      ? `url(${cardImage}) center/cover no-repeat`
+      : cardImage;
 
   return (
     <motion.div
@@ -201,20 +285,25 @@ const ProjectCard = ({ project, onClick }) => {
       onClick={onClick}
       className={`relative group cursor-pointer border-b border-r border-gray-200 dark:border-gray-800 overflow-hidden ${project.gridClass}`}
     >
-      {/* Arka Plan Katmanı */}
-      {/* dark:opacity-40 -> Gradyanların karanlık modda daha sönük kalmasını sağlar */}
       <div 
-        className="absolute inset-0 transition-transform duration-700 group-hover:scale-105 dark:opacity-60"
+        className={`absolute inset-0 transition-transform duration-700 group-hover:scale-105 ${hasDedicatedLogo ? "" : "dark:opacity-60"}`}
         style={{ background: backgroundStyle }}
-      />
+      >
+        {hasDedicatedLogo && (
+          <img
+            src={cardImage}
+            alt={`${project.title} logosu`}
+            className="w-full h-full object-contain p-12 md:p-16"
+          />
+        )}
+      </div>
       
-      {/* KARANLIK MOD KATMANI (Overlay) */}
-      {/* Bu katman light modda şeffaf, dark modda kartı hafifçe karartır */}
-      <div className="absolute inset-0 bg-transparent dark:bg-zinc-950/40 group-hover:dark:bg-zinc-950/20 transition-colors duration-500" />
-      
-      {/* Resim varsa ekstra karartma */}
-      {isImage && (
+      {hasDedicatedLogo ? (
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent group-hover:from-black/70 transition-colors duration-500" />
+      ) : isImage ? (
         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
+      ) : (
+        <div className="absolute inset-0 bg-transparent dark:bg-zinc-950/40 group-hover:dark:bg-zinc-950/20 transition-colors duration-500" />
       )}
       
       {/* İçerik Katmanı */}
@@ -222,11 +311,11 @@ const ProjectCard = ({ project, onClick }) => {
         
         {/* Üst Kısım */}
         <div className="flex justify-between items-start">
-          <span className="text-xs font-mono text-white/90 dark:text-white/60 border border-white/30 dark:border-white/20 px-2 py-1 rounded-full backdrop-blur-md bg-black/10">
+          <span className={`text-xs font-mono px-2 py-1 rounded-full backdrop-blur-md border ${hasLightCard ? "text-zinc-800 border-black/15 bg-black/5" : "text-white/90 border-white/30 bg-black/10 dark:text-white/60 dark:border-white/20"}`}>
             {project.category}
           </span>
           <div className="bg-white/20 dark:bg-white/10 p-2 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-            <FaArrowRight className="text-white text-sm" />
+            <FaArrowRight className={`${hasLightCard ? "text-zinc-800" : "text-white"} text-sm`} />
           </div>
         </div>
 

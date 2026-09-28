@@ -4,14 +4,22 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 const EXPERIENCES = [
   {
     id: "01",
-    role: "Software Developer",
+    role: "Full-Stack Developer",
+    company: "Medusa Global",
+    period: "Mart 2026 - Devam",
+    description: "Medusa Global'ın marka portföyü için müşteri uygulamaları, yönetim panelleri ve backend servislerinde full-stack geliştirme yapıyorum. Next.js, React, TypeScript ve MongoDB tabanlı projelerin yanı sıra entegrasyon, PWA/TWA mobil dağıtım, hosting ve canlıya alma süreçlerini yönetiyorum.",
+    tech: ["Next.js", "TypeScript", "MongoDB", "Full-Stack", "PWA/TWA", "DevOps"]
+  },
+  {
+    id: "02",
+    role: "Full-Stack Developer",
     company: "SaraglobalAI",
     period: "Eylül 2025 - Mart 2026",
     description: "Yapay zeka destekli kurumsal CRM platformunun uçtan uca mimarisini tasarladım. Veritabanı tasarımından kullanıcı arayüzüne kadar tam kapsamlı full-stack geliştirme süreçlerini yönettim.", 
     tech: ["AI Implementation", "Full-Stack", "Database Design",".NET","C#", "CRM","Worker Service"]
   },
   {
-    id: "02",
+    id: "03",
     role: "AI Model Trainer",
     company: "Outlier",
     period: "Temmuz 2024 - Mayıs 2025",
@@ -19,7 +27,7 @@ const EXPERIENCES = [
     tech: ["AI Training", "Mathematics", "Software Analysis"]
   },
   {
-    id: "03",
+    id: "04",
     role: "Frontend Developer",
     company: "Teknodev",
     period: "Temmuz 2023 - Ekim 2023",
@@ -27,7 +35,7 @@ const EXPERIENCES = [
     tech: ["React", "TypeScript", "Spica Engine", "Agile"]
   },
   {
-    id: "04",
+    id: "05",
     role: "Frontend Developer",
     company: "PenDigital",
     period: "Temmuz 2022 - Eylül 2022",
