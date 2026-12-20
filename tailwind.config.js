@@ -23,6 +23,9 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
+        'spin-reverse': {
+          to: { transform: 'rotate(-360deg)' },
+        },
         'scroll-hint': {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(15px)' },
@@ -31,6 +34,10 @@ export default {
       animation: {
         marquee: 'marquee 30s linear infinite',
         'scroll-hint': 'scroll-hint 1.5s ease-in-out infinite',
+        // Ophion kapağı (giriş animasyonundaki süreler)
+        'ophion-spiral': 'spin 38s linear infinite',
+        'ophion-orbit': 'spin 18s linear infinite',
+        'ophion-orbit-reverse': 'spin-reverse 28s linear infinite',
       },
       fontFamily: {
         // Kendi fontlarımız
