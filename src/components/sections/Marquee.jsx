@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 const TECHNOLOGIES = [
   "React", "Node.js", "MongoDB", "Express", "JavaScript","C#",".NET","Html","CSS","MSSQL", 
   "TypeScript", "Tailwind CSS", "Framer Motion", "Git", "Agile"
@@ -7,7 +5,7 @@ const TECHNOLOGIES = [
 
 const Marquee = () => {
   return (
-    <div className="w-full py-12 bg-white dark:bg-brand-black overflow-hidden border-y border-gray-100 dark:border-brand-gray/20">
+    <div className="relative w-full py-12 bg-white dark:bg-brand-black overflow-hidden border-y border-gray-100 dark:border-brand-gray/20">
       
       {/* Gradyan Maskeler (Kenarlarda yumuşak kayboluş) */}
       <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white dark:from-brand-black to-transparent z-10 pointer-events-none" />
@@ -15,18 +13,10 @@ const Marquee = () => {
 
       <div className="flex">
         {/* Hareket Eden Konteyner */}
-        <motion.div
-          className="flex gap-16 whitespace-nowrap"
-          animate={{ x: "-50%" }}
-          transition={{ 
-            ease: "linear", 
-            duration: 30, // Biraz yavaşlattım, daha okunaklı ve asil olsun diye
-            repeat: Infinity 
-          }}
-        >
+        <div className="flex gap-16 whitespace-nowrap animate-marquee motion-reduce:animate-none">
           {/* İçeriği 2 kez tekrarlıyoruz */}
           {[...TECHNOLOGIES, ...TECHNOLOGIES].map((tech, index) => (
-            <div key={index} className="flex items-center gap-6"> {/* Gap arttırıldı, ferahladı */}
+            <div key={index} aria-hidden={index >= TECHNOLOGIES.length} className="flex items-center gap-6"> {/* Gap arttırıldı, ferahladı */}
               
               {/* Teknoloji İsmi */}
               {/* RENK AYARI BURADA YAPILDI: */}
@@ -39,7 +29,7 @@ const Marquee = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-700" />
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

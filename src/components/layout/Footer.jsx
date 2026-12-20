@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaChevronDown, FaDownload, FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
 
-const Footer = () => {
+const Footer = ({ isVisible = true }) => {
   const currentYear = new Date().getFullYear();
   const [isResumeMenuOpen, setIsResumeMenuOpen] = useState(false);
   const resumeMenuRef = useRef(null);
@@ -33,7 +33,7 @@ const Footer = () => {
     // FOOTER KONTEYNERİ
     // bg-white -> Light mod | dark:bg-zinc-950 -> Dark mod
     // text-zinc-900 -> Light mod | dark:text-white -> Dark mod
-    <footer className="fixed bottom-0 left-0 w-full h-[800px] bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white z-0 flex flex-col justify-between p-8 md:pb-12 md:pl-40 md:pr-40 overflow-hidden transition-colors duration-500">
+    <footer className={`fixed bottom-0 left-0 w-full h-[800px] bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white z-0 flex flex-col justify-between p-8 md:pb-12 md:pl-40 md:pr-40 overflow-hidden transition-colors duration-500 ${isVisible ? "visible" : "invisible"}`}>
       
       {/* Arka Plan Grid Efekti (Her iki moda uygun opaklık) */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none" />

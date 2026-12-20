@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { FaArrowUp } from 'react-icons/fa';
 
 const ScrollIndicator = () => {
@@ -15,18 +15,12 @@ const ScrollIndicator = () => {
     restDelta: 0.001
   });
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowBackToTop(true);
-      } else {
-        setShowBackToTop(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Framer'ın zaten dinlediği scroll değerini kullan; state sadece eşik aşılınca değişir
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const shouldShow = y > 300;
+    setShowBackToTop((prev) => (prev === shouldShow ? prev : shouldShow));
+  });
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,15 +41,7 @@ const ScrollIndicator = () => {
             className="absolute left-1/2 -translate-x-1/2 bottom-0 flex flex-col items-center gap-2"
           >
             <div className="w-[30px] h-[50px] border-2 border-gray-400 dark:border-brand-muted/50 rounded-full flex justify-center p-2 transition-colors duration-500">
-              <motion.div
-                animate={{ y: [0, 15, 0] }}
-                transition={{ 
-                  duration: 1.5, 
-                  repeat: Infinity, 
-                  ease: "easeInOut" 
-                }}
-                className="w-1.5 h-1.5 bg-gray-800 dark:bg-brand-white rounded-full transition-colors duration-500"
-              />
+              <div className="w-1.5 h-1.5 bg-gray-800 dark:bg-brand-white rounded-full transition-colors duration-500 animate-scroll-hint motion-reduce:animate-none" />
             </div>
             <span className="text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-brand-muted/70 font-sans transition-colors duration-500">
               Kaydır
