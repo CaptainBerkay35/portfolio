@@ -1,39 +1,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 
-// Ophion giriş görselindeki spiralin SVG ile yeniden kurulmuş hâli.
-// Geometri modül yüklenirken bir kez hesaplanır; animasyonlar yalnızca CSS
-// transform (rotate) ile çalışır, böylece tarayıcı katmanları yeniden çizmeden döndürür.
+// Ophion giriş görselindeki spiral (/brand/ophion-spiral.webp, spiral merkezine göre
+// kare kırpılmış) ve çevresindeki yörüngeler. Animasyonlar yalnızca CSS transform
+// (rotate) ile çalışır; tarayıcı katmanları yeniden çizmeden döndürür.
 
 const CENTER = 100;
-const OUTER_RADIUS = 62;
-const INNER_RADIUS = 21;
-const TURNS = 1.45;
-const START_ANGLE = -Math.PI * 0.8; // dış uç sol üstte başlar
-
-const buildSpiralPath = () => {
-  const steps = 160;
-  const sweep = TURNS * Math.PI * 2;
-  const points = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    // Hafif yavaşlayan yarıçap: dış tur geniş, iç kıvrım daha sıkı
-    const radius = OUTER_RADIUS - (OUTER_RADIUS - INNER_RADIUS) * Math.pow(t, 0.92);
-    const angle = START_ANGLE + sweep * t;
-    points.push(
-      `${(CENTER + radius * Math.cos(angle)).toFixed(2)} ${(CENTER + radius * Math.sin(angle)).toFixed(2)}`
-    );
-  }
-  return `M ${points[0]} L ${points.slice(1).join(" ")}`;
-};
-
-const SPIRAL_PATH = buildSpiralPath();
+const ORBIT_RADIUS = 83;
 
 const OphionCover = ({ className = "" }) => {
   const rootRef = useRef(null);
   // Kart ve detay penceresi aynı anda render ettiğinde SVG id'leri çakışmasın
   const uid = useId().replace(/:/g, "");
   const glowId = `ophion-glow-${uid}`;
-  const fillId = `ophion-fill-${uid}`;
   // IntersectionObserver yoksa animasyon hiç durdurulmaz
   const [isPaused, setIsPaused] = useState(() => typeof IntersectionObserver !== "undefined");
 
@@ -92,37 +70,28 @@ const OphionCover = ({ className = "" }) => {
             <circle
               cx={CENTER}
               cy={CENTER}
-              r="83"
+              r={ORBIT_RADIUS}
               fill="none"
               stroke="#d9b8ff"
               strokeOpacity="0.16"
               strokeWidth="0.5"
             />
-            <circle cx={CENTER + 83 * Math.cos(-Math.PI / 4)} cy={CENTER + 83 * Math.sin(-Math.PI / 4)} r="5" fill={`url(#${glowId})`} />
-            <circle cx={CENTER + 83 * Math.cos(-Math.PI / 4)} cy={CENTER + 83 * Math.sin(-Math.PI / 4)} r="1.6" fill="#e6d4ff" />
+            <circle cx={CENTER + ORBIT_RADIUS * Math.cos(-Math.PI / 4)} cy={CENTER + ORBIT_RADIUS * Math.sin(-Math.PI / 4)} r="5" fill={`url(#${glowId})`} />
+            <circle cx={CENTER + ORBIT_RADIUS * Math.cos(-Math.PI / 4)} cy={CENTER + ORBIT_RADIUS * Math.sin(-Math.PI / 4)} r="1.6" fill="#e6d4ff" />
           </svg>
         </div>
 
         {/* Spiral: kendi merkezi etrafında 38 sn'de bir tur */}
-        <div className="ophion-anim absolute inset-0 animate-ophion-spiral motion-reduce:animate-none">
-          <svg viewBox="0 0 200 200" className="h-full w-full">
-            <defs>
-              <linearGradient id={fillId} x1="0.15" y1="0.1" x2="0.9" y2="0.95">
-                <stop offset="0%" stopColor="#5a0090" />
-                <stop offset="30%" stopColor="#7600B8" />
-                <stop offset="65%" stopColor="#A31EEA" />
-                <stop offset="100%" stopColor="#BB35FF" />
-              </linearGradient>
-            </defs>
-            <path
-              d={SPIRAL_PATH}
-              fill="none"
-              stroke={`url(#${fillId})`}
-              strokeWidth="17"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <div className="ophion-anim absolute inset-0 flex items-center justify-center animate-ophion-spiral motion-reduce:animate-none">
+          <img
+            src="/brand/ophion-spiral.webp"
+            alt=""
+            width="512"
+            height="512"
+            decoding="async"
+            draggable="false"
+            className="h-[74%] w-[74%] select-none"
+          />
         </div>
       </div>
     </div>
