@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 const EXPERIENCES = [
@@ -44,6 +44,17 @@ const EXPERIENCES = [
   }
 ];
 
+// Sağdaki kartlar tam ekran yüksekliğinde; i. kart, kaydırma ilerlemesi
+// i / (n - 1) olduğunda ekranın ortasına gelir. Soldaki başlık ve noktalar da
+// aynı noktayı merkez alır, geçişler iki kartın tam ortasında yapılır.
+const STEP = 1 / (EXPERIENCES.length - 1);
+const FADE = STEP * 0.18; // geçişin iki yanındaki yumuşama payı
+
+const getSegment = (index) => ({
+  start: (index - 0.5) * STEP,
+  end: (index + 0.5) * STEP,
+});
+
 const Experience = () => {
   const containerRef = useRef(null);
   
@@ -52,9 +63,10 @@ const Experience = () => {
     offset: ["start start", "end end"]
   });
 
+  // Çizgi kaydırmayı geride kalmadan takip etsin: daha sert yay
   const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
+    stiffness: 260,
+    damping: 40,
     restDelta: 0.001
   });
 
@@ -85,22 +97,15 @@ const Experience = () => {
 
           {/* DEĞİŞEN İÇERİK (SOL TARAFTAKİ YAZILAR) */}
           <div className="relative h-[300px] w-full">
-            {EXPERIENCES.map((exp, index) => {
-              const stepSize = 1 / EXPERIENCES.length;
-              const start = index * stepSize;
-              const end = start + stepSize;
-
-              return (
-                <StickyContent 
-                  key={exp.id} 
-                  data={exp} 
-                  range={[start, end]} 
-                  progress={scrollYProgress}
-                  index={index}
-                  total={EXPERIENCES.length}
-                />
-              );
-            })}
+            {EXPERIENCES.map((exp, index) => (
+              <StickyContent
+                key={exp.id}
+                data={exp}
+                progress={scrollYProgress}
+                index={index}
+                total={EXPERIENCES.length}
+              />
+            ))}
           </div>
         </div>
 
@@ -153,38 +158,18 @@ const Experience = () => {
 // --- YARDIMCI BİLEŞENLER ---
 
 // 1. STICKY CONTENT (SOL TARAFTAKİ YAZILAR)
-const StickyContent = ({ data, range, progress, index, total }) => {
+const StickyContent = ({ data, progress, index, total }) => {
   const isFirst = index === 0;
   const isLast = index === total - 1;
+  const { start, end } = getSegment(index);
 
-  // --- ANİMASYON MANTIĞI ---
-  // İlk elemansa: Başlangıçta Görünür (1), Çıkarken Silinir (0)
-  // Son elemansa: Girerken Belirir (0->1), Bitişte Kalır (1)
-  // Ara elemanlar: Girerken Belirir, Çıkarken Silinir
-  
-  let opacityRange = [0, 1, 1, 0];
-  let yRange = [50, 0, 0, -50];
+  // Giriş: önceki kartla arasındaki orta noktada belirir.
+  // Çıkış: sonraki kartla arasındaki orta noktada kaybolur.
+  // İlk eleman başta görünür, son eleman sonda görünür kalır.
+  const input = [start - FADE, start + FADE, end - FADE, end + FADE];
+  const opacity = useTransform(progress, input, [isFirst ? 1 : 0, 1, 1, isLast ? 1 : 0]);
+  const y = useTransform(progress, input, [isFirst ? 0 : 40, 0, 0, isLast ? 0 : -40]);
 
-  if (isFirst) {
-    opacityRange = [1, 1, 1, 0];
-    yRange = [0, 0, 0, -50];
-  } else if (isLast) {
-    opacityRange = [0, 1, 1, 1];
-    yRange = [50, 0, 0, 0];
-  }
-
-  const opacity = useTransform(
-  progress, 
-  [range[0], range[0] + 0.07, range[1] - 0.07, range[1]], 
-  opacityRange
-);
-
-const y = useTransform(
-  progress, 
-  [range[0], range[0] + 0.07, range[1] - 0.07, range[1]], 
-  yRange
-);
-  
   return (
     <motion.div 
       style={{ opacity, y }}
@@ -207,40 +192,24 @@ const y = useTransform(
 };
 
 // 2. DOT INDICATOR (NOKTALAR - MONOCHROME)
-const DotIndicator = ({ index, progress, total }) => {
-  const step = 1 / total;
-  const start = index * step;
-  const end = (index + 1) * step;
+// Aktif renk temaya uygun: açık temada koyu, karanlık temada beyaz.
+// Renk geçişi, üstteki dolgu katmanının opaklığıyla yapılır (renk animasyonu yok).
+const DotIndicator = ({ index, progress }) => {
+  const { start, end } = getSegment(index);
+  const input = [start - FADE, start + FADE, end - FADE, end + FADE];
+  const isActive = useTransform(progress, input, [0, 1, 1, 0]);
+  const scale = useTransform(isActive, [0, 1], [1, 1.3]);
 
-  // Renk ve Scale değerlerini doğrudan scrollProgress'e bağlıyoruz
-  // [Giriş Aralığı], [Çıkış Değerleri]
-  const bgColor = useTransform(
-    progress,
-    [start - 0.02, start, end - 0.02, end],
-    ["#ffffff", "#2563EB", "#2563EB", "#ffffff"] // Light Mode: Beyaz -> Mavi -> Beyaz
-  );
-
-  const darkBgColor = useTransform(
-    progress,
-    [start - 0.02, start, end - 0.02, end],
-    ["#18181b", "#ffffff", "#ffffff", "#18181b"] // Dark Mode: Siyah -> Beyaz -> Siyah
-  );
-
-  const scale = useTransform(
-    progress,
-    [start - 0.02, start, end - 0.02, end],
-    [1, 1.3, 1.3, 1]
-  );
-
-  // Tema bilgisini almak için CSS değişkeni yerine dinamik class kullanacağız
   return (
-    <motion.div 
-      style={{ 
-        scale,
-        backgroundColor: bgColor, // Framer motion temaya göre bunu yönetebilir
-      }}
-      className="w-4 h-4 rounded-full border-2 border-gray-300 dark:border-brand-gray/40 z-20 dark:bg-brand-black"
-    />
+    <motion.div
+      style={{ scale }}
+      className="relative w-4 h-4 rounded-full border-2 border-gray-300 dark:border-brand-gray/40 z-20 bg-white dark:bg-brand-black overflow-hidden"
+    >
+      <motion.div
+        style={{ opacity: isActive }}
+        className="absolute inset-0 rounded-full bg-gray-900 dark:bg-white"
+      />
+    </motion.div>
   );
 };
 

@@ -13,7 +13,7 @@ const Marquee = () => {
 
       <div className="flex">
         {/* Hareket Eden Konteyner */}
-        <div className="flex gap-16 whitespace-nowrap animate-marquee motion-reduce:animate-none">
+        <div lang="en" className="flex gap-16 whitespace-nowrap animate-marquee motion-reduce:animate-none">
           {/* İçeriği 2 kez tekrarlıyoruz */}
           {[...TECHNOLOGIES, ...TECHNOLOGIES].map((tech, index) => (
             <div key={index} aria-hidden={index >= TECHNOLOGIES.length} className="flex items-center gap-6"> {/* Gap arttırıldı, ferahladı */}

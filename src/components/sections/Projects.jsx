@@ -2,9 +2,37 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaMapMarkerAlt, FaGlobeEurope } from "react-icons/fa";
 import ProjectModal from "../ui/ProjectModal"; 
+import OphionCover from "../ui/OphionCover";
 
 // --- VERİLER ---
 const PROJECTS = [
+  {
+    id: 10,
+    title: "Ophion",
+    tagline: "Düzeni kuran sistem.",
+    category: "İş ve Operasyon Yönetimi / Next.js",
+    gridClass: "col-span-1 md:col-span-2 md:row-span-1",
+    // Görsel yerine canlı kapak bileşeni kullanılır (kartta ve detay penceresinde)
+    Cover: OphionCover,
+    image: "linear-gradient(135deg, #0d0412, #1c0624)",
+    summary: "Görevleri, ekipleri ve müşteri süreçlerini tek çalışma alanında birleştiren; yapay zekâ destekli analiz ve otomasyonlarla günlük operasyonları kolaylaştıran yönetim platformu.",
+    description: `Ophion, Medusa Global'in ekip ve marka operasyonlarını yönetmek için geliştirilen bir web platformudur. Rol bazlı çalışma alanları, görev ve alt görev takibi, şablon iş akışları, planlama ve onay süreçleriyle ekiplerin günlük çalışmalarını düzenler.
+
+Marka bazlı müşteri modülleri; web formları, WhatsApp Business API ve Google Sheets bağlantılarından gelen bilgileri aynı çalışma ortamında toplar. OpenAI destekli mesaj analizi, müşteri taleplerinden önemli bilgileri çıkararak takip sürecini kolaylaştırır.
+
+Öne Çıkan Özellikler:
+• Rol bazlı ekip ve görev yönetimi.
+• Şablon görevler, alt adımlar ve onay süreçleri.
+• Marka ve müşteri takibi.
+• WhatsApp ve web formu entegrasyonları.
+• Google Sheets bağlantısı.
+• Yapay zekâ ile müşteri mesajlarından bilgi çıkarımı.`,
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "OpenAI API", "WhatsApp Business API", "Google Sheets API"],
+    links: {
+      demo: "https://ophion.digital/",
+      demoLabel: "Projeyi incele"
+    }
+  },
   {
     id: 6,
     title: "Celebim",
@@ -268,8 +296,9 @@ const Projects = () => {
 
 // --- PROJE KARTI ---
 const ProjectCard = ({ project, onClick }) => {
+  const Cover = project.Cover;
   const cardImage = project.cardImage || project.image;
-  const hasDedicatedLogo = Boolean(project.cardImage);
+  const hasDedicatedLogo = Boolean(project.cardImage) || Boolean(Cover);
   const hasLightCard = project.cardTone === "light";
   const isImage = cardImage.startsWith("/");
 
@@ -283,13 +312,24 @@ const ProjectCard = ({ project, onClick }) => {
     <motion.div
       layoutId={`card-${project.id}`}
       onClick={onClick}
-      className={`relative group cursor-pointer border-b border-r border-gray-200 dark:border-gray-800 overflow-hidden ${project.gridClass}`}
+      role="button"
+      tabIndex={0}
+      aria-label={`${project.title} projesinin detaylarını aç`}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
+      className={`relative group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gray-900 dark:focus-visible:outline-white border-b border-r border-gray-200 dark:border-gray-800 overflow-hidden ${project.gridClass}`}
     >
       <div 
         className={`absolute inset-0 transition-transform duration-700 group-hover:scale-105 ${hasDedicatedLogo ? "" : "dark:opacity-60"}`}
-        style={{ background: backgroundStyle }}
+        style={Cover ? undefined : { background: backgroundStyle }}
       >
-        {hasDedicatedLogo && (
+        {Cover ? (
+          <Cover />
+        ) : hasDedicatedLogo && (
           <img
             src={cardImage}
             alt={`${project.title} logosu`}
@@ -329,7 +369,7 @@ const ProjectCard = ({ project, onClick }) => {
           </motion.h3>
 
           <p className="text-gray-100 dark:text-gray-300 text-sm mt-3 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-0 group-hover:translate-y-0 ease-out font-medium">
-             {project.description}
+             {project.summary || project.description}
           </p>
         </div>
       </div>
