@@ -30,8 +30,6 @@ const Hero = () => {
       {/* Mavi yerine, Beyaz/Gri bir "Mist" efekti verdik. Karanlıkta çok asil durur. */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gray-200/50 rounded-full blur-[120px] -z-10 dark:bg-white/5 pointer-events-none" />
       
-      {/* İsteğe bağlı: Arka plana hafif bir Grid deseni ekleyebiliriz (CSS ile) */}
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] dark:opacity-[0.05] -z-10" />
 
       <motion.div
         variants={containerVariants}
