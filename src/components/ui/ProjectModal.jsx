@@ -48,6 +48,9 @@ const ProjectModal = ({ selectedProject, onClose }) => {
 
               {/* --- IMAGE SLIDER --- */}
               <div className="h-[45vh] w-full relative flex-shrink-0 bg-zinc-900 group">
+                {selectedProject.Cover ? (
+                  <selectedProject.Cover />
+                ) : (
                 <motion.div 
                   key={currentImageIndex}
                   initial={{ opacity: 0 }}
@@ -59,10 +62,11 @@ const ProjectModal = ({ selectedProject, onClose }) => {
                       : projectImages[currentImageIndex] 
                   }} 
                 />
+                )}
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-zinc-950 via-transparent to-transparent opacity-100" />
                 
-                {projectImages.length > 1 && (
+                {!selectedProject.Cover && projectImages.length > 1 && (
                   <>
                     <button onClick={prevImage} className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-black/30 hover:bg-black/60 text-white rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
                       <FaChevronLeft />
@@ -85,8 +89,19 @@ const ProjectModal = ({ selectedProject, onClose }) => {
                   >
                     {selectedProject.title}
                   </motion.h2>
+                  {selectedProject.tagline && (
+                    <p className="text-lg md:text-xl font-light text-gray-600 dark:text-gray-300 mb-4">
+                      {selectedProject.tagline}
+                    </p>
+                  )}
                   <span className="inline-block px-3 py-1.5 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-lg text-xs font-semibold backdrop-blur-md uppercase tracking-widest">
-                    {selectedProject.category}
+                    {/* "Türkçe kısım / teknoloji" biçimi: büyük harf kuralı her parçada kendi dilinde uygulanır (TypeScript → TYPESCRIPT, İş → İŞ) */}
+                    {selectedProject.category.split(" / ").map((part, i) => (
+                      <span key={i} lang={i === 0 ? undefined : "en"}>
+                        {i > 0 && " / "}
+                        {part}
+                      </span>
+                    ))}
                   </span>
                 </div>
               </div>
@@ -109,7 +124,7 @@ const ProjectModal = ({ selectedProject, onClose }) => {
                       <h4 className="text-[10px] font-bold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-5">Teknoloji Stack</h4>
                       <div className="flex flex-wrap gap-2">
                         {selectedProject.tech.map(t => (
-                          <span key={t} className="px-3 py-1 bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-bold border border-gray-200 dark:border-zinc-700 uppercase">
+                          <span key={t} lang="en" className="px-3 py-1 bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-bold border border-gray-200 dark:border-zinc-700 uppercase">
                             {t}
                           </span>
                         ))}
@@ -119,13 +134,15 @@ const ProjectModal = ({ selectedProject, onClose }) => {
                     <div className="flex flex-col gap-3">
                       {selectedProject.links?.demo && (
                         <a href={selectedProject.links.demo} target="_blank" rel="noreferrer" className="flex items-center justify-between w-full px-5 py-4 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-xl font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-lg uppercase text-xs tracking-widest">
-                          <span>Live Demo</span>
+                          {selectedProject.links.demoLabel
+                            ? <span>{selectedProject.links.demoLabel}</span>
+                            : <span lang="en">Live Demo</span>}
                           <FaExternalLinkAlt />
                         </a>
                       )}
                       {selectedProject.links?.github && (
                         <a href={selectedProject.links.github} target="_blank" rel="noreferrer" className="flex items-center justify-between w-full px-5 py-4 bg-gray-100 dark:bg-zinc-900 text-gray-900 dark:text-white rounded-xl font-bold hover:bg-gray-200 dark:hover:bg-zinc-800 transition-colors border border-gray-200 dark:border-zinc-800 uppercase text-xs tracking-widest">
-                          <span>Source Code</span>
+                          <span lang="en">Source Code</span>
                           <FaGithub />
                         </a>
                       )}

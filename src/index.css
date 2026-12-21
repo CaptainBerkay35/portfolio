@@ -43,3 +43,7 @@
     cursor: none !important;
   }
 }
+/* Ophion kapağı görünür alan dışındayken animasyonları durdur */
+.ophion-cover[data-paused="true"] .ophion-anim {
+  animation-play-state: paused;
+}
