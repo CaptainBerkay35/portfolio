@@ -203,7 +203,7 @@ const DotIndicator = ({ index, progress }) => {
   return (
     <motion.div
       style={{ scale }}
-      className="relative w-4 h-4 rounded-full border-2 border-gray-300 dark:border-brand-gray/40 z-20 bg-white dark:bg-brand-black overflow-hidden"
+      className="relative w-4 h-4 rounded-full border-2 border-gray-300 dark:border-zinc-500 z-20 bg-white dark:bg-zinc-800 overflow-hidden"
     >
       <motion.div
         style={{ opacity: isActive }}

@@ -7,32 +7,31 @@ import OphionCover from "../ui/OphionCover";
 // --- VERİLER ---
 const PROJECTS = [
   {
-    id: 10,
-    title: "Ophion",
-    tagline: "Düzeni kuran sistem.",
-    category: "İş ve Operasyon Yönetimi / Next.js",
-    gridClass: "col-span-1 md:col-span-2 md:row-span-1",
-    // Görsel yerine canlı kapak bileşeni kullanılır (kartta ve detay penceresinde)
-    Cover: OphionCover,
-    image: "linear-gradient(135deg, #0d0412, #1c0624)",
-    summary: "Görevleri, ekipleri ve müşteri süreçlerini tek çalışma alanında birleştiren; yapay zekâ destekli analiz ve otomasyonlarla günlük operasyonları kolaylaştıran yönetim platformu.",
-    description: `Ophion, Medusa Global'in ekip ve marka operasyonlarını yönetmek için geliştirilen bir web platformudur. Rol bazlı çalışma alanları, görev ve alt görev takibi, şablon iş akışları, planlama ve onay süreçleriyle ekiplerin günlük çalışmalarını düzenler.
+    id: 1,
+    title: "TaskManager",
+    category: "Full-Stack / .NET & React",
+    gridClass: "col-span-1 md:col-span-2 md:row-span-1", 
+    image: "/TaskFavIcon.png",
+    // Geniş kutuda dikey ikonun onay işareti görünsün
+    imagePosition: "center 42%",
+    description: `TaskManager, bireysel kullanıcılar ve ekipler için geliştirilmiş, hiyerarşik organizasyon yapısına sahip modern bir görev yönetim platformudur. 
 
-Marka bazlı müşteri modülleri; web formları, WhatsApp Business API ve Google Sheets bağlantılarından gelen bilgileri aynı çalışma ortamında toplar. OpenAI destekli mesaj analizi, müşteri taleplerinden önemli bilgileri çıkararak takip sürecini kolaylaştırır.
+Proje, .NET 8.0 Web API mimarisi üzerine kurulu sağlam bir backend ve React 19 ile güçlendirilmiş hızlı bir frontend deneyimi sunar. Repository Pattern ve JWT tabanlı kimlik doğrulama sistemleriyle güvenli ve ölçeklenebilir bir yapı kurgulanmıştır.
 
 Öne Çıkan Özellikler:
-• Rol bazlı ekip ve görev yönetimi.
-• Şablon görevler, alt adımlar ve onay süreçleri.
-• Marka ve müşteri takibi.
-• WhatsApp ve web formu entegrasyonları.
-• Google Sheets bağlantısı.
-• Yapay zekâ ile müşteri mesajlarından bilgi çıkarımı.`,
-    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "OpenAI API", "WhatsApp Business API", "Google Sheets API"],
+• Üç Katmanlı Organizasyon: Proje → Görev → Alt Görev yapısıyla karmaşık süreçleri yönetme imkanı.
+• Dinamik Dashboard: Görev durumları, öncelik seviyeleri ve yaklaşan deadline'lar için görsel raporlama.
+• Takvim Entegrasyonu: React Big Calendar ile tüm iş süreçlerini takvim üzerinden takip etme kolaylığı.
+• Cascade Deadline Yönetimi: Alt görev ve görev tarihlerinin, ana projenin zaman sınırları içerisinde kalmasını sağlayan otomatik kontrol mekanizması.
+• Veritabanı Mimarisi: Supabase üzerinde barındırılan PostgreSQL ile yüksek performanslı veri yönetimi.
+
+Dockerize edilmiş yapısı sayesinde her ortamda kolayca yayına alınabilen bu platform, hem mobil uyumlu arayüzü hem de karanlık mod desteğiyle kullanıcı odaklı bir deneyim sağlar.`,
+    tech: [".NET 8.0", "React 19", "PostgreSQL", "Tailwind CSS", "JWT", "Docker"],
     links: {
-      demo: "https://ophion.digital/",
-      demoLabel: "Projeyi incele"
+      demo: "https://taskmanager-frontend-phi.vercel.app/login", 
+      github: "https://github.com/CaptainBerkay35/TaskManager"
     }
-  },
+},
   {
     id: 6,
     title: "Celebim",
@@ -136,29 +135,32 @@ Altın, siyah ve sahne ışığı odaklı görsel dil; hareketli hero alanı, oy
     }
   },
  {
-    id: 1,
-    title: "TaskManager",
-    category: "Full-Stack / .NET & React",
-    gridClass: "col-span-1 md:col-span-2 md:row-span-2", 
-    image: "/TaskFavIcon.png", 
-    description: `TaskManager, bireysel kullanıcılar ve ekipler için geliştirilmiş, hiyerarşik organizasyon yapısına sahip modern bir görev yönetim platformudur. 
+    id: 10,
+    title: "Ophion",
+    tagline: "Düzeni kuran sistem.",
+    category: "İş ve Operasyon Yönetimi / Next.js",
+    gridClass: "col-span-1 md:col-span-2 md:row-span-2",
+    // Görsel yerine canlı kapak bileşeni kullanılır (kartta ve detay penceresinde)
+    Cover: OphionCover,
+    image: "linear-gradient(135deg, #0d0412, #1c0624)",
+    summary: "Görevleri, ekipleri ve müşteri süreçlerini tek çalışma alanında birleştiren; yapay zekâ destekli analiz ve otomasyonlarla günlük operasyonları kolaylaştıran yönetim platformu.",
+    description: `Ophion, Medusa Global'in ekip ve marka operasyonlarını yönetmek için geliştirilen bir web platformudur. Rol bazlı çalışma alanları, görev ve alt görev takibi, şablon iş akışları, planlama ve onay süreçleriyle ekiplerin günlük çalışmalarını düzenler.
 
-Proje, .NET 8.0 Web API mimarisi üzerine kurulu sağlam bir backend ve React 19 ile güçlendirilmiş hızlı bir frontend deneyimi sunar. Repository Pattern ve JWT tabanlı kimlik doğrulama sistemleriyle güvenli ve ölçeklenebilir bir yapı kurgulanmıştır.
+Marka bazlı müşteri modülleri; web formları, WhatsApp Business API ve Google Sheets bağlantılarından gelen bilgileri aynı çalışma ortamında toplar. OpenAI destekli mesaj analizi, müşteri taleplerinden önemli bilgileri çıkararak takip sürecini kolaylaştırır.
 
 Öne Çıkan Özellikler:
-• Üç Katmanlı Organizasyon: Proje → Görev → Alt Görev yapısıyla karmaşık süreçleri yönetme imkanı.
-• Dinamik Dashboard: Görev durumları, öncelik seviyeleri ve yaklaşan deadline'lar için görsel raporlama.
-• Takvim Entegrasyonu: React Big Calendar ile tüm iş süreçlerini takvim üzerinden takip etme kolaylığı.
-• Cascade Deadline Yönetimi: Alt görev ve görev tarihlerinin, ana projenin zaman sınırları içerisinde kalmasını sağlayan otomatik kontrol mekanizması.
-• Veritabanı Mimarisi: Supabase üzerinde barındırılan PostgreSQL ile yüksek performanslı veri yönetimi.
-
-Dockerize edilmiş yapısı sayesinde her ortamda kolayca yayına alınabilen bu platform, hem mobil uyumlu arayüzü hem de karanlık mod desteğiyle kullanıcı odaklı bir deneyim sağlar.`,
-    tech: [".NET 8.0", "React 19", "PostgreSQL", "Tailwind CSS", "JWT", "Docker"],
+• Rol bazlı ekip ve görev yönetimi.
+• Şablon görevler, alt adımlar ve onay süreçleri.
+• Marka ve müşteri takibi.
+• WhatsApp ve web formu entegrasyonları.
+• Google Sheets bağlantısı.
+• Yapay zekâ ile müşteri mesajlarından bilgi çıkarımı.`,
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "OpenAI API", "WhatsApp Business API", "Google Sheets API"],
     links: {
-      demo: "https://taskmanager-frontend-phi.vercel.app/login", 
-      github: "https://github.com/CaptainBerkay35/TaskManager"
+      demo: "https://ophion.digital/",
+      demoLabel: "Projeyi incele"
     }
-},
+  },
   {
     id: 2,
     title: "Dorothy",
@@ -305,7 +307,7 @@ const ProjectCard = ({ project, onClick }) => {
   const backgroundStyle = hasDedicatedLogo
     ? project.cardBackground
     : isImage
-      ? `url(${cardImage}) center/cover no-repeat`
+      ? `url(${cardImage}) ${project.imagePosition || "center"}/cover no-repeat`
       : cardImage;
 
   return (
